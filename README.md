@@ -5,8 +5,8 @@ No account and no ads.
 
 ## Download
 
-- [MisMatch Wave for 64-bit phones (most phones)](https://github.com/sapdhare/mismatch-wave/releases/latest/download/MisMatch-Wave-64bit-phones-arm64-v8a.apk)
-- [MisMatch Wave for older 32-bit phones](https://github.com/sapdhare/mismatch-wave/releases/latest/download/MisMatch-Wave-32bit-phones-armeabi-v7a.apk)
+- [MisMatch Wave for 64-bit phones (most phones)](https://github.com/sapdhare/mismatch-wave/raw/main/apk/MisMatch-Wave-64bit-phones-arm64-v8a.apk)
+- [MisMatch Wave for older 32-bit phones](https://github.com/sapdhare/mismatch-wave/raw/main/apk/MisMatch-Wave-32bit-phones-armeabi-v7a.apk)
 
 Needs Android 7.0 or newer. Android asks you to allow installing apps from your browser the first time.
 
