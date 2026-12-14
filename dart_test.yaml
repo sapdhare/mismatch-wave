@@ -1,0 +1,6 @@
+# live: talks to the real sites. heavy: hundreds of real requests (artist pages); run on purpose with --run-skipped,
+# otherwise YouTube throttles this machine and the other live tests fail after it.
+tags:
+  live:
+  heavy:
+    skip: "hundreds of live requests; run with: flutter test --run-skipped test/live/artist_page_live_test.dart"

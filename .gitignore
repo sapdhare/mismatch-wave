@@ -1,0 +1,18 @@
+.superpowers/
+*.apk
+re/
+.idea/
+# Flutter / Dart / Android build output
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+*.iml
+.gradle/
+android/.gradle/
+android/local.properties
+android/gradle-wrapper.jar
+android/app/.cxx/
+android/**/GeneratedPluginRegistrant.*
+.metadata
+dist/

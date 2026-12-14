@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The playback notification looks its icon up by name at run time, so the resource shrinker cannot see the use
+     and would delete it from release builds (the app then crashes when a song starts). -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_wave" />
