@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ffi' show Abi;
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
@@ -8,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../app/app.dart';
 import '../app/providers.dart';
 import '../player/player_controller.dart';
+import '../update/update_check.dart';
 import 'home_screen.dart';
 import 'library_screen.dart';
 import 'playlists_screen.dart';
@@ -51,6 +53,31 @@ class _AppShellState extends ConsumerState<AppShell> {
     _share.invokeMethod<String>('initial').then((t) {
       if (t != null && mounted) unawaited(importFromLink(context, ref, t));
     }, onError: (_) {}); // not on Android (tests)
+    unawaited(_offerUpdate());
+  }
+
+  /// Once per app start: says so when a newer version is on GitHub.
+  Future<void> _offerUpdate() async {
+    final update = await ref.read(updateCheckProvider)?.call();
+    if (update == null || !mounted) return;
+    final open = ref.read(openUrlProvider);
+    await showDialog<void>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Update available'),
+        content: Text(['Version ${update.version}', if (update.notes.isNotEmpty) update.notes].join('\n\n')),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c), child: const Text('Later')),
+          FilledButton(
+            onPressed: () {
+              Navigator.pop(c);
+              unawaited(open(downloadFor(Abi.current())));
+            },
+            child: const Text('Download'),
+          ),
+        ],
+      ),
+    );
   }
 
   @override

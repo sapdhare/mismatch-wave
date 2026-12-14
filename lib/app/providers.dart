@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../core/models.dart';
 import '../downloads/download_controller.dart';
@@ -21,6 +22,7 @@ import '../taste/taste_profile.dart';
 import '../theme/artwork_color.dart';
 import '../theme/genre_palette.dart';
 import '../theme/palettes.dart';
+import '../update/update_check.dart';
 
 // Overridden in main() (and in tests).
 final sharedPrefsProvider = Provider<SharedPreferences>(
@@ -178,6 +180,15 @@ Future<List<Track>> _shelfSongs(Ref ref, String query, String? lang) async {
       .watch(repositoryProvider)
       .searchPreferring('top ${languageById(lang ?? '')?.q ?? 'hindi'} songs');
 }
+
+/// Asks GitHub whether a newer APK exists. null = never ask (tests).
+final updateCheckProvider = Provider<Future<AppUpdate?> Function()?>((ref) => null);
+
+final openUrlProvider = Provider<Future<void> Function(Uri)>(
+  (ref) => (url) async {
+    await launchUrl(url, mode: LaunchMode.externalApplication);
+  },
+);
 
 /// Reads a YouTube playlist. null where there is no YouTube source (tests).
 final youtubePlaylistProvider =

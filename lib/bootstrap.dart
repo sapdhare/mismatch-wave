@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/providers.dart';
 import 'core/models.dart';
+import 'update/update_check.dart';
 import 'downloads/wave_downloads.dart';
 import 'library/db.dart';
 import 'library/drift_library_store.dart';
@@ -61,6 +62,7 @@ class AppServices {
     equalizerProvider.overrideWithValue(equalizer),
     playlistImporterProvider.overrideWithValue(importer),
     youtubePlaylistProvider.overrideWithValue(youtubePlaylist),
+    updateCheckProvider.overrideWithValue(checkForUpdate),
   ];
 }
 
